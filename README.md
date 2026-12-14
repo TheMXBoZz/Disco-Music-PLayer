@@ -41,15 +41,6 @@ Es un reproductor como yo personalmente imaginaba que debía ser.*
 Descarga el APK más reciente en [**Releases**](../../releases), cópialo al teléfono y ábrelo
 (Android te pedirá permitir "instalar apps desconocidas").
 
-## Compilar
-
-1. Abre la carpeta del proyecto en **Android Studio** (*File > Open*).
-2. Espera a que termine *Gradle sync*.
-3. *Build > Build App Bundle(s) / APK(s) > Build APK(s)*.
-4. El APK queda en `app/build/outputs/apk/debug/`.
-
-Requisitos: Android Studio reciente con JDK 17. La app funciona en Android 8.0 (API 26) o superior.
-
 ## Cómo está hecho
 
 | Parte | Qué hace |
