@@ -159,8 +159,20 @@
   );
 
   // ------------------------------------------------------------------ config
+  // Versiones anteriores a 1.5 guardaban todo con otro prefijo: se copia una vez al actualizar.
+  const LEGACY = "zune_";
+  try {
+    for (const name of ["config", "queue"]) {
+      const old = localStorage.getItem(LEGACY + name);
+      if (old !== null && localStorage.getItem("disco_" + name) === null) localStorage.setItem("disco_" + name, old);
+      if (old !== null) localStorage.removeItem(LEGACY + name);
+    }
+  } catch (e) {}
   const config = Object.assign(clone(P.default_config), store.get("disco_config", {}));
   config.cover_overrides = config.cover_overrides || {};
+  for (const k of ["theme", "eq_preset"]) {
+    if (typeof config[k] === "string" && config[k].indexOf(LEGACY) === 0) config[k] = "disco_" + config[k].slice(LEGACY.length);
+  }
   let saveTimer = null;
   function saveConfig() {
     clearTimeout(saveTimer);

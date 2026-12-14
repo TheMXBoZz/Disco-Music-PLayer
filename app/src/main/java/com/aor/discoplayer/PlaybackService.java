@@ -81,6 +81,7 @@ public class PlaybackService extends MediaSessionService {
     @Override
     public void onCreate() {
         super.onCreate();
+        LegacyData.migrate(this);
         instance = this;
 
         DefaultRenderersFactory renderers = new DefaultRenderersFactory(this) {

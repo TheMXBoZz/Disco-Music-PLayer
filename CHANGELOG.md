@@ -1,8 +1,11 @@
 # Cambios
 
+## 1.5.1
+- **Se instala como actualización** encima de cualquier versión anterior (ya no aparece como app nueva). Tus carpetas, cola, ajustes y tema se conservan.
+- **Ecualizador en el celular:** las 10 bandas caben en pantalla y, en pantallas muy angostas, se puede deslizar de lado.
+
 ## 1.5.0
 - Nueva sección **acerca de**: creador, créditos de las librerías y servicios, enlaces al código y a TikTok, y apoyo al proyecto.
-- El proyecto deja el nombre anterior por completo: ahora el paquete es `com.aor.discoplayer` (se instala como app nueva).
 
 ## 1.4.2 (correcciones)
 - **Botón / gesto atrás** funciona en Android 16 y 17: cierra menús y regresa a *reproduciendo* en lugar de sacarte de la app.

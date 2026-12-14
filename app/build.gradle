@@ -7,11 +7,11 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.aor.discoplayer'
+        applicationId 'com.zune.player' // id original: así actualiza encima de las versiones anteriores
         minSdk 26
         targetSdk 36
-        versionCode 28
-        versionName '1.5.0'
+        versionCode 30
+        versionName '1.5.1'
     }
 
     buildTypes {

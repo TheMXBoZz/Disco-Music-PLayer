@@ -12,7 +12,7 @@ Es un reproductor como yo personalmente imaginaba que debía ser.*
 *Gracias por probarlo, ¡espero que sea de su agrado! :D*
 
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Versión](https://img.shields.io/badge/versión-1.5.0-ff6a00)
+![Versión](https://img.shields.io/badge/versión-1.5.1-ff6a00)
 ![Licencia](https://img.shields.io/badge/licencia-GPL--3.0-blue)
 
 <img src="docs/screenshots/reproduciendo.jpg" width="200" alt="Reproduciendo" />
