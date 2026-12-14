@@ -1,0 +1,25 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys: never commit them
+*.jks
+*.keystore
+keystore.properties
+
+# Local leftovers
+_respaldo_*/
+_to_delete/
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,187 @@
+/* =====================================================================
+   Android: touch + phone layout on top of the desktop styles
+   ===================================================================== */
+html.platform-android,
+html.platform-android body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+html.platform-android .track-row,
+html.platform-android .album-tile,
+html.platform-android .nav-item,
+html.platform-android button {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Desktop-only controls */
+html.platform-android #btn-compact,
+html.platform-android #btn-minimize,
+html.platform-android #btn-maximize,
+html.platform-android #btn-close,
+html.platform-android .nav-item[data-view="ytmusic"],
+html.platform-android .pref-nav-item[data-view="ytmusic"],
+html.platform-android #view-ytmusic,
+html.platform-android #btn-auto-covers,
+html.platform-android .toolbar-hint,
+html.platform-android .shortcuts,
+html.platform-android .shortcuts + *,
+html.platform-android #pref-scale,
+html.platform-android #pref-scale-val,
+html.platform-android .settings-audio {
+  display: none !important;
+}
+html.platform-android .pywebview-drag-region { -webkit-app-region: no-drag; }
+
+/* Hover-only affordances are always visible on touch screens */
+
+
+@media (max-width: 780px) {
+  html.platform-android .titlebar { padding: 0 10px; gap: 8px; height: 48px; }
+  html.platform-android .titlebar-left { flex: 0 0 auto; }
+  html.platform-android .disco-word { display: none; }
+  html.platform-android .titlebar-search { flex: 1; width: auto; min-width: 0; }
+  html.platform-android .titlebar-controls { gap: 2px; }
+  html.platform-android .win-btn { width: 40px; height: 40px; }
+
+  /* Sidebar becomes the classic Disco "pivot": one scrolling row of big words */
+  html.platform-android .disco-sidebar { padding: 4px 14px 6px; }
+  html.platform-android .hero-word { font-size: 22px; line-height: 1; margin: 2px 0 0; }
+  html.platform-android .disco-nav { gap: 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  html.platform-android .disco-nav::-webkit-scrollbar { display: none; }
+  html.platform-android .nav-item { font-size: 19px; padding: 6px 0 4px; }
+
+  html.platform-android .main-stage { padding: 14px 14px 96px; }
+  html.platform-android .view-title { font-size: 40px; }
+  html.platform-android .view-header { gap: 12px; flex-wrap: wrap; }
+  html.platform-android .view-actions { flex-wrap: wrap; }
+
+  /* Now playing: cover + title + controls fit on one phone screen */
+  html.platform-android .np-layout { gap: 10px; }
+  html.platform-android .np-left { width: min(62vw, var(--np-cover-size), 34vh); margin: 0 auto; }
+  html.platform-android .np-artist { font-size: 22px; }
+  html.platform-android .np-album { font-size: 15px; }
+  html.platform-android .np-artist-album { margin-bottom: 8px; }
+  html.platform-android .np-spectrum { height: 54px; margin-top: 6px; }
+  html.platform-android .np-title { font-size: 26px; -webkit-line-clamp: 2; }
+  html.platform-android .np-track-block { margin-bottom: 8px; }
+  html.platform-android .np-controls-row { justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
+  html.platform-android .np-controls-row .disco-circle-btn { flex: 0 0 auto; }
+  html.platform-android .disco-circle-btn.lg { width: 66px; height: 66px; }
+  html.platform-android .np-quick-bar { flex-wrap: wrap; gap: 10px; }
+  html.platform-android .vol-group { flex: 1; min-width: 160px; }
+
+  /* Mini player: cover | title (ellipsis) | controls */
+  html.platform-android .mini-player {
+    left: 0;
+    right: 0;
+    height: 68px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  html.platform-android .mini-left { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
+  html.platform-android .mini-meta { min-width: 0; flex: 1; }
+  html.platform-android .mini-title,
+  html.platform-android .mini-artist { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html.platform-android .mini-controls { flex: 0 0 auto; display: flex; gap: 6px; align-items: center; }
+
+  /* Lists: bigger touch targets */
+  html.platform-android .track-row { min-height: 52px; }
+  html.platform-android .sort-chips .chip-btn { padding: 7px 11px; }
+  html.platform-android .prefs-grid { grid-template-columns: 1fr; }
+  html.platform-android .popover-item { padding: 12px 16px; font-size: 15px; }
+  html.platform-android .ctx-menu { min-width: 240px; }
+  html.platform-android .sleep-wrap .popover { left: auto; right: -40px; }
+  html.platform-android .disco-modal { width: calc(100vw - 20px); max-height: calc(100vh - 40px); }
+}
+
+/* =====================================================================
+   Thermal budget (v2.3): same look, a fraction of the GPU work
+   ===================================================================== */
+/* The orbs were 520 px circles with filter: blur(95px), re-blurred every frame while they
+   drift. A radial gradient fading to transparent looks the same and costs nothing; the
+   drift becomes a compositor-only transform. */
+html.platform-android .ambient-orb {
+  filter: none;
+  opacity: 0.32;
+  background: radial-gradient(circle, var(--orb-color, var(--accent-1)) 0%, transparent 68%) !important;
+  will-change: transform;
+}
+html.platform-android .orb-1 { --orb-color: var(--accent-1); }
+html.platform-android .orb-2 { --orb-color: var(--accent-2); }
+html.platform-android .orb-3 { --orb-color: var(--accent-3); }
+/* album-art backdrop: blurred once and kept still (the slow pan forced a re-blur per frame) */
+html.platform-android body.theme-animated .ambient-art-layer { animation: none; }
+html.platform-android .ambient-art-layer { will-change: auto; transition: opacity 0.9s ease; }
+/* backdrop-filter re-blurs everything behind the panel on every frame of the animated
+   background; a slightly more opaque panel looks the same on the dark UI */
+html.platform-android .titlebar,
+html.platform-android .disco-sidebar,
+html.platform-android .mini-player,
+html.platform-android .popover,
+html.platform-android .modal-backdrop,
+html.platform-android .disco-modal,
+html.platform-android .toast {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html.platform-android .titlebar { background: rgba(8, 7, 12, 0.94); }
+html.platform-android .mini-player { background: rgba(10, 9, 14, 0.96); }
+html.platform-android .popover { background: rgba(14, 13, 19, 0.99); }
+/* the CD case shadow is rendered once into its own layer */
+html.platform-android body.cover-cd .cd-case-img { will-change: transform; }
+
+@media (max-width: 780px) {
+  html.platform-android .nav-item { font-size: 16px; }
+  html.platform-android .np-wave { height: 56px; }
+  html.platform-android .folder-row-path { display: none; }
+}
+
+/* Now playing fits one screen on any phone: the cover takes whatever height is left */
+@media (max-width: 780px) {
+  html.platform-android .main-stage:has(#view-now-playing.active) { padding-bottom: 10px; }
+  html.platform-android #view-now-playing .np-layout { gap: 6px; }
+  html.platform-android #view-now-playing .np-left {
+    width: min(72vw, calc(var(--np-cover-size) * 1.15), max(120px, calc((100dvh - 553px) * 0.95)));
+  }
+  html.platform-android .np-artist-album { margin-bottom: 4px; }
+  html.platform-android .np-artist { font-size: 20px; }
+  html.platform-android .np-spectrum { height: 42px; margin-top: 4px; }
+  html.platform-android .np-title { font-size: 22px; line-height: 1.15; }
+  html.platform-android .np-track-block { margin-bottom: 4px; }
+  html.platform-android .np-wave { height: 50px; }
+  html.platform-android .np-times { margin-bottom: 6px; }
+  html.platform-android .disco-circle-btn.lg { width: 62px; height: 62px; }
+}
+
+/* =====================================================================
+   v1.3 · Disco Music Player
+   ===================================================================== */
+/* Thermal: the three background orbs stay still (they were the last full-screen
+   animation running all the time). Same colours, no per-frame compositing. */
+html.platform-android .ambient-orb,
+html.platform-android body.theme-animated .ambient-orb {
+  animation: none !important;
+  will-change: auto;
+}
+/* the spinning disc is a pure transform; it only runs while music plays and the
+   now-playing screen is on (paused otherwise by styles.css) */
+html.platform-android .cd-disc { will-change: transform; }
+html.platform-android body:not(.is-playing) .cd-disc { will-change: auto; }
+
+
+@media (max-width: 780px) {
+  html.platform-android .np-meta-row { gap: 8px; flex-wrap: nowrap; min-width: 0; line-height: 1.15; }
+  html.platform-android .np-meta-row .np-meta-line { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.platform-android .quality-badge { flex: 0 0 auto; font-size: 9.5px; padding: 1px 6px; line-height: 1.3; }
+}
+@media (max-width: 780px) {
+  html.platform-android .perfect-slow-chip { padding: 1px 9px; font-size: 9.5px; line-height: 1.5; }
+}
+@media (max-width: 780px) {
+  html.platform-android .np-artist,
+  html.platform-android .np-album { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+}
