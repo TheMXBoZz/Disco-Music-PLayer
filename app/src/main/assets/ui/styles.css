@@ -2694,3 +2694,82 @@ body.tools-side #np-fetch-cover-btn { right: -50px; }
   .about-grid { grid-template-columns: 1fr; }
   .about-logo { font-size: 36px; }
 }
+
+/* ---- Modo Tornasol (holográfico) ---- */
+.holo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: soft-light;
+  opacity: 0.32;
+}
+.holo-foil {
+  position: absolute;
+  inset: -60%;
+  background: repeating-linear-gradient(
+    115deg,
+    #ff2a8a 0%,
+    #ffb347 7%,
+    #f8ff5c 13%,
+    #37ffb0 20%,
+    #2bd9ff 27%,
+    #7a5cff 34%,
+    #ff2a8a 41%
+  );
+  will-change: transform;
+}
+.holo-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--holo-x, 50%) var(--holo-y, 50%),
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0) 42%
+  );
+  mix-blend-mode: overlay;
+}
+/* titles look like printed foil */
+body.holo-on .view-title,
+body.holo-on .np-artist,
+body.holo-on .hero-word {
+  background: linear-gradient(var(--holo-angle, 115deg), var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+  background-size: 220% 220%;
+  background-position: var(--holo-x, 50%) var(--holo-y, 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* the CD case catches the light, shaped like the case */
+body.holo-on .np-cover-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--holo-angle, 115deg),
+    transparent 18%,
+    rgba(255, 42, 138, 0.55),
+    rgba(248, 255, 92, 0.45),
+    rgba(55, 255, 176, 0.5),
+    rgba(43, 217, 255, 0.55),
+    rgba(122, 92, 255, 0.55),
+    transparent 82%
+  );
+  background-size: 260% 260%;
+  background-position: var(--holo-x, 50%) var(--holo-y, 50%);
+  mix-blend-mode: color-dodge;
+  opacity: 0.6;
+}
+body.holo-on.cover-cd .np-cover-box::after {
+  -webkit-mask: url(cd_case_black.png) center / 100% 100% no-repeat;
+  mask: url(cd_case_black.png) center / 100% 100% no-repeat;
+}
+.theme-card[data-theme="holo"] .theme-swatch {
+  background-image: conic-gradient(from 200deg, #ff2a8a, #ffb347, #f8ff5c, #37ffb0, #2bd9ff, #7a5cff, #ff2a8a) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-foil { transform: none !important; }
+}

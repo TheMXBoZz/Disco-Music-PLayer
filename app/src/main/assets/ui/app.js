@@ -234,11 +234,19 @@
     if (themeId === "custom" && state.ui.custom_palette) {
       pal = state.ui.custom_palette;
     }
+    // Tornasol: the colours follow the phone's tilt (or the mouse); see holo.js
+    const holo = themeId === "holo" && window.DiscoHolo;
+    if (window.DiscoHolo) {
+      if (holo) window.DiscoHolo.start();
+      else window.DiscoHolo.stop();
+    }
     const root = document.documentElement.style;
-    root.setProperty("--accent-1", pal.primary);
-    root.setProperty("--accent-2", pal.secondary);
-    root.setProperty("--accent-3", pal.tertiary);
-    root.setProperty("--accent-glow", pal.glow);
+    if (!holo) {
+      root.setProperty("--accent-1", pal.primary);
+      root.setProperty("--accent-2", pal.secondary);
+      root.setProperty("--accent-3", pal.tertiary);
+      root.setProperty("--accent-glow", pal.glow);
+    }
 
     document.body.classList.toggle("theme-animated", Boolean(animatedBg));
     $("theme-anim-toggle").checked = Boolean(animatedBg);
@@ -1681,7 +1689,9 @@
   };
 
   function vizColors(now) {
-    if (!viz.colors || now - viz.colorsAt > 500) {
+    // in Tornasol mode the colours move all the time: re-read them often
+    const every = window.DiscoHolo && window.DiscoHolo.active ? 90 : 500;
+    if (!viz.colors || now - viz.colorsAt > every) {
       const cs = getComputedStyle(document.documentElement);
       viz.colors = {
         a1: cs.getPropertyValue("--accent-1").trim() || "#ff6a00",

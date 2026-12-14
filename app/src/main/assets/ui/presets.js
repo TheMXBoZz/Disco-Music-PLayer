@@ -388,6 +388,13 @@ window.DISCO_PRESETS = {
    "secondary": "#ec008c",
    "tertiary": "#6a1b9a",
    "glow": "rgba(236, 0, 140, 0.36)"
+  },
+  "holo": {
+   "name": "Tornasol (Holográfico)",
+   "primary": "#2bd9ff",
+   "secondary": "#ff2a8a",
+   "tertiary": "#7a5cff",
+   "glow": "rgba(43, 217, 255, 0.36)"
   }
  },
  "default_config": {
